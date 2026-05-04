@@ -90,8 +90,15 @@ function trueButton(){
   if(correctAnswer == true){
     // Add 1 to the score if it is correct
     score += 1;
-    console.log("score:",score);
     
+  }else{
+  
+    let answerList = document.getElementById('wrong-answers');
+    let newItem = document.createElement("li");
+    let newText = document.createTextNode(questions[questionNumber -1].explanation);
+    newItem.appendChild(newText);
+    answerList.appendChild(newItem);
+
   }
 
   //Update the textContent of points
@@ -106,16 +113,15 @@ function falseButton(){
   if(correctAnswer == false){
     // Add 1 to the score if it is correct
     score += 1;
-    console.log("score:",score);
     
+  } else{
+
+    let answerList = document.getElementById('wrong-answers');
+    let newItem = document.createElement("li");
+    let newText = document.createTextNode(questions[questionNumber - 1].explanation);
+    newItem.appendChild(newText);
+    answerList.appendChild(newItem);
   }
-
-  //Update the textContent of points
-    points.textContent = score;
-
-  // Call the nextQuestion() function to load the next question;
-  nextQuestion();
-  
 }
 
 nextQuestion();
